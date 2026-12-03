@@ -8,18 +8,30 @@
     <link
       rel="icon"
       type="image/png"
-      href="/assets/faviIcon-frontend-crimes.png"
+      href="/assets/faviIcon-frontend-crimes-v2.png"
     />
+
+    <!-- 1. Early DNS & TLS handshake to Google Fonts servers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- 2. Non-render-blocking stylesheet load via print media swap -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@600;700&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+
+    <!-- 3. Fallback when JavaScript is disabled -->
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@600;700&display=swap"
+      />
+    </noscript>
   </head>
   <body>
     <app-root></app-root>
   </body>
 </html>
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-<link
-  href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap"
-  rel="stylesheet"
-/>

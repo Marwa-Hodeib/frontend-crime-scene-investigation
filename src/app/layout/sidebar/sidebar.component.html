@@ -1,7 +1,7 @@
 <!-- Mobile hamburger -->
 <button
   (click)="toggle()"
-  class="fixed left-4 top-4 z-50 rounded-lg border border-slate-700 bg-slate-900 p-2 text-white shadow-lg transition hover:bg-slate-800 lg:hidden"
+  class="fixed left-4 top-4 z-50 rounded-lg border border-slate-700 bg-slate-900 p-2 text-white shadow-lg transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 lg:hidden"
   aria-label="Toggle menu"
 >
   ☰
@@ -17,25 +17,34 @@
 <nav
   [class.-translate-x-full]="!isOpen()"
   [class.translate-x-0]="isOpen()"
-  class="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col gap-4 border-r border-slate-800 bg-[#0B0D12] p-6 text-slate-100 shadow-xl transition-transform duration-200 lg:sticky lg:top-0 lg:self-start lg:translate-x-0"
+  aria-label="Primary navigation"
+  class="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col gap-4 border-r border-slate-800 bg-[#0B0D12] p-6 font-sans text-slate-100 shadow-xl transition-transform duration-200 lg:sticky lg:top-0 lg:self-start lg:translate-x-0"
 >
   <!-- LOGO -->
-  <div class="mb-4 flex justify-center border-b border-slate-800 pb-6">
+  <div class="mb-2 flex justify-center border-b border-slate-800 pb-6">
     <img
-      src="/assets/frontend-crimes-logo.png"
+      src="/assets/frontend-crimes-logo-v2.jpeg"
       alt="Frontend Crimes"
-      class="w-36"
+      class="w-44 rounded-lg object-contain mix-blend-lighten"
     />
   </div>
 
-  <!-- NAVIGATION -->
-  <div class="flex flex-1 flex-col gap-4">
+  <!-- SECTION EYEBROW (JetBrains Mono) -->
+  <span
+    class="px-3 font-mono text-[11px] font-medium uppercase tracking-widest text-slate-500"
+  >
+    // Navigation
+  </span>
+
+  <!-- NAVIGATION LINKS (DM Sans) -->
+  <div class="flex flex-1 flex-col gap-1.5 text-[15px] font-medium">
     @for (item of navItems; track item.path) {
       <a
         [routerLink]="item.path"
-        routerLinkActive="font-medium text-yellow-400"
+        routerLinkActive="bg-yellow-400/10 font-semibold text-yellow-400 before:scale-y-100 before:opacity-100"
+        [routerLinkActiveOptions]="{ exact: item.path === '/' }"
         (click)="close()"
-        class="transition-colors duration-200 hover:text-yellow-400"
+        class="relative flex items-center rounded-lg px-3 py-2.5 tracking-tight text-slate-300 transition-all duration-200 before:absolute before:left-0 before:top-1/2 before:h-5 before:w-1 before:-translate-y-1/2 before:scale-y-0 before:rounded-r-full before:bg-yellow-400 before:opacity-0 before:transition-all before:duration-200 hover:bg-slate-800/60 hover:text-yellow-300 focus-visible:bg-slate-800/60 focus-visible:text-yellow-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400/70"
       >
         {{ item.label }}
       </a>
