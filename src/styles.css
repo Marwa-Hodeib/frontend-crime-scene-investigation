@@ -1,9 +1,17 @@
+
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --font-sans: "Public Sans", sans-serif;
+  --font-display: "Archivo", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
 html {
   background: #0b0d12;
+  font-family: "Public Sans", sans-serif;
 }
 
 body {
@@ -11,13 +19,21 @@ body {
   min-width: 320px;
   background: #0b0d12;
   color: #f8fafc;
-
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
+  font-family: "Public Sans", sans-serif;
 }
 
-html.light body {
-  background: #f8fafc;
-  color: #0f172a;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Archivo", sans-serif;
+  font-weight: 600;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: "IBM Plex Mono", monospace;
 }

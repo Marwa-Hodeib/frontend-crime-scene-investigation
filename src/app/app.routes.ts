@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
+
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
-import { HomeComponent } from './pages/home/home.component';
+import { AboutMeComponent } from './pages/about-me/about-me.component';
 import { UxCrimesComponent } from './pages/ux-crimes/ux-crimes.component';
 import { AngularCrimesComponent } from './pages/angular-crimes/angular-crimes.component';
 import { JavascriptCrimesComponent } from './pages/javascript-crimes/javascript-crimes.component';
@@ -11,7 +12,8 @@ export const routes: Routes = [
     path: '',
     component: MainLayoutComponent,
     children: [
-      { path: '', component: HomeComponent },
+      { path: '', component: AboutMeComponent },
+      { path: 'about-me', redirectTo: '', pathMatch: 'full' },
       { path: 'ux-crimes', component: UxCrimesComponent },
       { path: 'angular-crimes', component: AngularCrimesComponent },
       { path: 'javascript-crimes', component: JavascriptCrimesComponent },
