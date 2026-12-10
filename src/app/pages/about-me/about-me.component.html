@@ -5,40 +5,43 @@
     <!-- PAGE LABEL -->
     <div class="mb-10 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <span class="text-xl">🔎</span>
+        <span class="text-xl" aria-hidden="true">🔎</span>
         <p
-          class="text-xs font-bold uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400"
+          class="font-mono text-xs font-medium uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400"
         >
           Frontend Crimes / Personnel Records
         </p>
       </div>
 
       <span
-        class="rounded-full border border-green-300 bg-green-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-green-700 dark:border-green-900 dark:bg-green-950/40 dark:text-green-400"
+        class="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:border-emerald-900/80 dark:bg-emerald-950/40 dark:text-emerald-400"
       >
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
         Case file: Open
       </span>
     </div>
 
     <!-- PROFILE HERO -->
     <section
-      class="grid items-center gap-10 border-b border-slate-200 pb-14 dark:border-slate-800 lg:grid-cols-[1fr_300px]"
+      class="grid items-start gap-10 border-b border-slate-200 pb-14 dark:border-slate-800 lg:grid-cols-[1fr_280px]"
     >
       <!-- INTRODUCTION -->
       <div class="order-2 lg:order-1">
         <p
-          class="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-yellow-600 dark:text-yellow-400"
+          class="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-yellow-600 dark:text-yellow-400"
         >
-          Subject identified
+          // Subject identified
         </p>
 
-        <h1 class="text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl">
+        <h1
+          class="font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+        >
           Marwa
-          <span class="text-yellow-500">Hodeib.</span>
+          <span class="text-yellow-400">Hodeib.</span>
         </h1>
 
         <h2
-          class="mt-5 text-xl font-semibold text-slate-700 sm:text-2xl dark:text-slate-300"
+          class="mt-4 font-sans text-xl font-semibold text-slate-700 sm:text-2xl dark:text-slate-300"
         >
           Senior Frontend Engineer
         </h2>
@@ -65,7 +68,7 @@
             track tech
           ) {
             <span
-              class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+              class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
             >
               {{ tech }}
             </span>
@@ -73,28 +76,45 @@
         </div>
 
         <!-- ACTIONS -->
-        <div class="mt-9 flex flex-wrap items-center gap-4">
+        <div class="mt-9 flex flex-wrap items-center gap-3.5">
           <a
-            href="/assets/marwa-hodeib-cv.pdf"
-            download="Marwa-Hodeib-CV.pdf"
-            class="inline-flex items-center gap-3 rounded-xl bg-yellow-400 px-6 py-4 text-sm font-black text-slate-950 shadow-lg shadow-yellow-500/10 transition hover:-translate-y-1 hover:bg-yellow-300"
+            routerLink="/angular-crimes"
+            class="inline-flex items-center gap-2.5 rounded-xl bg-yellow-400 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-yellow-500/10 transition hover:-translate-y-0.5 hover:bg-yellow-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400"
           >
-            Download CV
-            <span class="text-lg">↓</span>
+            <span>Inspect Case Files</span>
+            <span aria-hidden="true">→</span>
           </a>
 
           <a
-            href="mailto:marwahodeibdeveloper@gmail.com"
-            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-6 py-4 text-sm font-bold text-slate-700 transition hover:border-yellow-500 hover:text-yellow-600 dark:border-slate-700 dark:text-slate-300 dark:hover:text-yellow-400"
+            href="/assets/marwa-hodeib-cv.pdf"
+            download="Marwa-Hodeib-CV.pdf"
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-slate-800 transition hover:border-yellow-500 hover:text-yellow-600 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-yellow-400/60 dark:hover:text-yellow-400"
           >
-            Get in touch
-            <span>↗</span>
+            <span>Download CV</span>
+            <span aria-hidden="true">↓</span>
           </a>
+
+          <button
+            type="button"
+            (click)="copyEmail()"
+            class="inline-flex min-w-[162px] items-center justify-center gap-2 rounded-xl border border-slate-300 px-5 py-3.5 text-sm font-semibold text-slate-700 transition hover:border-yellow-500 hover:text-yellow-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 dark:border-slate-700 dark:text-slate-300 dark:hover:border-yellow-400/60 dark:hover:text-yellow-400"
+          >
+            @if (copied()) {
+              <span
+                class="font-mono text-xs text-emerald-500 dark:text-emerald-400"
+              >
+                Email copied ✓
+              </span>
+            } @else {
+              <span>Get in touch</span>
+              <span aria-hidden="true">⎘</span>
+            }
+          </button>
         </div>
 
         <!-- SOCIAL LINKS -->
         <div
-          class="mt-7 flex flex-wrap gap-5 text-sm font-semibold text-slate-500 dark:text-slate-400"
+          class="mt-7 flex flex-wrap gap-5 font-mono text-xs font-medium text-slate-500 dark:text-slate-400"
         >
           <a
             href="https://github.com/Marwa-Hodeib"
@@ -116,29 +136,41 @@
         </div>
       </div>
 
-      <!-- PORTRAIT PLACEHOLDER -->
+      <!-- DOSSIER IDENTITY CARD -->
       <div class="order-1 mx-auto w-full max-w-[260px] lg:order-2">
         <div
-          class="relative aspect-[4/5] overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 shadow-xl dark:border-slate-700 dark:bg-slate-900"
+          class="relative overflow-hidden rounded-2xl border border-slate-200 bg-[#0B0D12] p-5 shadow-xl dark:border-slate-800"
         >
-          <div class="flex h-full flex-col items-center justify-center gap-4">
-            <div
-              class="flex h-28 w-28 items-center justify-center rounded-full border-2 border-dashed border-slate-400 text-4xl font-black text-slate-500 dark:border-slate-600 dark:text-slate-400"
-            >
-              MH
-            </div>
+          <div
+            class="flex items-center justify-between border-b border-slate-800 pb-3 font-mono text-[10px] uppercase tracking-widest text-slate-400"
+          >
+            <span>Subject #001</span>
+            <span class="text-yellow-400">Verified</span>
+          </div>
 
-            <p
-              class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400"
-            >
-              Portrait pending
-            </p>
+          <div class="my-5 flex justify-center">
+            <img
+              src="/assets/marwa-hodeib.jpeg"
+              alt="Marwa Hodeib — Frontend Crimes Emblem"
+              class="h-36 w-36 rounded-2xl object-contain"
+            />
           </div>
 
           <div
-            class="absolute bottom-3 left-3 rounded-md bg-black/70 px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-white"
+            class="space-y-1.5 border-t border-slate-800 pt-3 font-mono text-[11px]"
           >
-            Subject #001
+            <div class="flex justify-between text-slate-400">
+              <span>Experience</span>
+              <span class="font-semibold text-slate-100">5+ Years</span>
+            </div>
+            <div class="flex justify-between text-slate-400">
+              <span>Location</span>
+              <span class="font-semibold text-slate-100">Türkiye · Remote</span>
+            </div>
+            <div class="flex justify-between text-slate-400">
+              <span>Focus</span>
+              <span class="font-semibold text-yellow-400">Frontend Arch</span>
+            </div>
           </div>
         </div>
       </div>
@@ -153,12 +185,12 @@
       <div class="mb-12 flex flex-wrap items-end justify-between gap-5">
         <div>
           <p
-            class="text-xs font-black uppercase tracking-[0.25em] text-yellow-600 dark:text-yellow-400"
+            class="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-yellow-600 dark:text-yellow-400"
           >
-            Investigation records / 001—003
+            // Investigation records / 001—003
           </p>
 
-          <h2 class="mt-3 text-3xl font-black sm:text-4xl">
+          <h2 class="mt-3 font-display text-3xl font-bold sm:text-4xl">
             Career Evidence Log
           </h2>
 
@@ -201,17 +233,21 @@
                 <div>
                   <div class="mb-3 flex flex-wrap items-center gap-2">
                     <span
-                      class="rounded-md bg-yellow-400 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-slate-950"
+                      class="rounded-md bg-yellow-400 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-950"
                     >
                       Major case
                     </span>
 
-                    <span class="text-xs font-mono text-slate-400">
+                    <span class="font-mono text-xs text-slate-400">
                       RECORD #001
                     </span>
                   </div>
 
-                  <h3 class="text-3xl font-black tracking-tight">Finage</h3>
+                  <h3
+                    class="font-display text-2xl font-bold tracking-tight sm:text-3xl"
+                  >
+                    Finage
+                  </h3>
 
                   <p
                     class="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-300"
@@ -219,7 +255,7 @@
                     Software Engineer — Frontend
                   </p>
 
-                  <p class="mt-1 text-xs text-slate-500">
+                  <p class="mt-1 font-mono text-xs text-slate-500">
                     United Kingdom · Remote
                   </p>
                 </div>
@@ -249,12 +285,12 @@
             >
               <div class="p-6">
                 <p
-                  class="text-3xl font-black text-yellow-600 dark:text-yellow-400"
+                  class="font-display text-2xl font-bold text-yellow-600 sm:text-3xl dark:text-yellow-400"
                 >
                   3,200+
                 </p>
                 <p
-                  class="mt-2 text-xs font-bold uppercase tracking-wider text-slate-500"
+                  class="mt-2 font-mono text-xs font-bold uppercase tracking-wider text-slate-500"
                 >
                   Global tickers
                 </p>
@@ -265,12 +301,12 @@
 
               <div class="p-6">
                 <p
-                  class="text-3xl font-black text-yellow-600 dark:text-yellow-400"
+                  class="font-display text-2xl font-bold text-yellow-600 sm:text-3xl dark:text-yellow-400"
                 >
                   27,500+
                 </p>
                 <p
-                  class="mt-2 text-xs font-bold uppercase tracking-wider text-slate-500"
+                  class="mt-2 font-mono text-xs font-bold uppercase tracking-wider text-slate-500"
                 >
                   Subscribers
                 </p>
@@ -281,12 +317,12 @@
 
               <div class="p-6">
                 <p
-                  class="text-3xl font-black text-yellow-600 dark:text-yellow-400"
+                  class="font-display text-2xl font-bold text-yellow-600 sm:text-3xl dark:text-yellow-400"
                 >
-                  <span class="text-2xl">&lt;1ms</span>
+                  &lt;1ms
                 </p>
                 <p
-                  class="mt-2 text-xs font-bold uppercase tracking-wider text-slate-500"
+                  class="mt-2 font-mono text-xs font-bold uppercase tracking-wider text-slate-500"
                 >
                   WebSocket streaming
                 </p>
@@ -306,8 +342,8 @@
                   >
                     🧠
                   </span>
-                  <h4 class="font-bold">
-                    Evidence A — AI & Market Intelligence
+                  <h4 class="font-sans text-base font-bold">
+                    Evidence A — AI &amp; Market Intelligence
                   </h4>
                 </div>
 
@@ -329,7 +365,7 @@
                     track tech
                   ) {
                     <span
-                      class="rounded-md bg-slate-100 px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                      class="rounded-md bg-slate-100 px-2.5 py-1.5 font-mono text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300"
                     >
                       {{ tech }}
                     </span>
@@ -345,8 +381,8 @@
                   >
                     🏗️
                   </span>
-                  <h4 class="font-bold">
-                    Evidence B — Architecture & Migration
+                  <h4 class="font-sans text-base font-bold">
+                    Evidence B — Architecture &amp; Migration
                   </h4>
                 </div>
 
@@ -369,7 +405,7 @@
                     track tech
                   ) {
                     <span
-                      class="rounded-md bg-slate-100 px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                      class="rounded-md bg-slate-100 px-2.5 py-1.5 font-mono text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300"
                     >
                       {{ tech }}
                     </span>
@@ -385,7 +421,9 @@
                   >
                     ⚡
                   </span>
-                  <h4 class="font-bold">Evidence C — Production Engineering</h4>
+                  <h4 class="font-sans text-base font-bold">
+                    Evidence C — Production Engineering
+                  </h4>
                 </div>
 
                 <p class="text-sm leading-7 text-slate-600 dark:text-slate-400">
@@ -407,7 +445,7 @@
                     track tech
                   ) {
                     <span
-                      class="rounded-md bg-slate-100 px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                      class="rounded-md bg-slate-100 px-2.5 py-1.5 font-mono text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300"
                     >
                       {{ tech }}
                     </span>
@@ -421,7 +459,7 @@
               class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 dark:border-slate-800 dark:bg-slate-900/50 sm:px-8"
             >
               <span
-                class="text-xs font-bold uppercase tracking-widest text-slate-500"
+                class="font-mono text-xs font-semibold uppercase tracking-widest text-slate-500"
               >
                 Case status: Completed
               </span>
@@ -445,17 +483,17 @@
             <div class="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p
-                  class="mb-2 text-[10px] font-black uppercase tracking-[0.2em] text-purple-500"
+                  class="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-purple-500"
                 >
                   Record #002 / The founder chapter
                 </p>
 
-                <h3 class="text-2xl font-black">Caps Tech</h3>
+                <h3 class="font-display text-2xl font-bold">Caps Tech</h3>
 
                 <p
                   class="mt-1 text-sm font-semibold text-slate-600 dark:text-slate-300"
                 >
-                  Founder & Software Engineer
+                  Founder &amp; Software Engineer
                 </p>
               </div>
 
@@ -476,7 +514,7 @@
             <div class="mt-5 grid gap-3 sm:grid-cols-2">
               <div class="rounded-xl bg-slate-50 p-4 dark:bg-slate-900/70">
                 <p
-                  class="text-xs font-bold uppercase tracking-wider text-slate-400"
+                  class="font-mono text-xs font-bold uppercase tracking-wider text-slate-400"
                 >
                   Product development
                 </p>
@@ -485,7 +523,7 @@
 
               <div class="rounded-xl bg-slate-50 p-4 dark:bg-slate-900/70">
                 <p
-                  class="text-xs font-bold uppercase tracking-wider text-slate-400"
+                  class="font-mono text-xs font-bold uppercase tracking-wider text-slate-400"
                 >
                   Engineering
                 </p>
@@ -509,12 +547,12 @@
             <div class="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p
-                  class="mb-2 text-[10px] font-black uppercase tracking-[0.2em] text-blue-500"
+                  class="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-blue-500"
                 >
                   Record #003 / Mobile engineering
                 </p>
 
-                <h3 class="text-2xl font-black">et3arraf SAL</h3>
+                <h3 class="font-display text-2xl font-bold">et3arraf SAL</h3>
 
                 <p
                   class="mt-1 text-sm font-semibold text-slate-600 dark:text-slate-300"
@@ -543,7 +581,7 @@
                 track tech
               ) {
                 <span
-                  class="rounded-md bg-slate-100 px-2.5 py-1.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                  class="rounded-md bg-slate-100 px-2.5 py-1.5 font-mono text-[11px] font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300"
                 >
                   {{ tech }}
                 </span>
@@ -563,17 +601,17 @@
       <div class="mb-8">
         <div class="mb-3 flex items-center gap-3">
           <span
-            class="text-xs font-mono uppercase tracking-[0.25em] text-yellow-600 dark:text-yellow-400"
+            class="font-mono text-xs uppercase tracking-[0.25em] text-yellow-600 dark:text-yellow-400"
           >
             Investigation file / 004
           </span>
           <span class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></span>
-          <span class="text-xs font-mono text-slate-400">
+          <span class="font-mono text-xs text-slate-400">
             CLASSIFIED: SKILLS
           </span>
         </div>
 
-        <h2 class="text-3xl font-black tracking-tight sm:text-4xl">
+        <h2 class="font-display text-3xl font-bold tracking-tight sm:text-4xl">
           Technical Fingerprints
         </h2>
 
@@ -593,10 +631,12 @@
         >
           <div class="mb-6 flex items-start justify-between">
             <div>
-              <span class="text-xs font-mono text-slate-400">
+              <span class="font-mono text-xs text-slate-400">
                 EVIDENCE A / 001
               </span>
-              <h3 class="mt-2 text-xl font-semibold">Frontend Engineering</h3>
+              <h3 class="mt-2 font-sans text-xl font-bold">
+                Frontend Engineering
+              </h3>
             </div>
             <span class="text-3xl text-slate-400/40">⌘</span>
           </div>
@@ -623,7 +663,7 @@
               track skill
             ) {
               <span
-                class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-mono dark:border-slate-700"
+                class="rounded-lg border border-slate-200 px-3 py-1.5 font-mono text-xs dark:border-slate-700"
               >
                 {{ skill }}
               </span>
@@ -639,10 +679,12 @@
         >
           <div class="mb-6 flex items-start justify-between">
             <div>
-              <span class="text-xs font-mono text-slate-400">
+              <span class="font-mono text-xs text-slate-400">
                 EVIDENCE B / 002
               </span>
-              <h3 class="mt-2 text-xl font-semibold">Data & Connectivity</h3>
+              <h3 class="mt-2 font-sans text-xl font-bold">
+                Data &amp; Connectivity
+              </h3>
             </div>
             <span class="text-3xl text-slate-400/40">⌁</span>
           </div>
@@ -667,7 +709,7 @@
               track skill
             ) {
               <span
-                class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-mono dark:border-slate-700"
+                class="rounded-lg border border-slate-200 px-3 py-1.5 font-mono text-xs dark:border-slate-700"
               >
                 {{ skill }}
               </span>
@@ -685,10 +727,10 @@
         >
           <div class="mb-6 flex items-start justify-between">
             <div>
-              <span class="text-xs font-mono text-slate-400">
+              <span class="font-mono text-xs text-slate-400">
                 EVIDENCE C / 003
               </span>
-              <h3 class="mt-2 text-xl font-semibold">AI Engineering</h3>
+              <h3 class="mt-2 font-sans text-xl font-bold">AI Engineering</h3>
             </div>
             <span class="text-3xl text-slate-400/40">✳</span>
           </div>
@@ -714,7 +756,7 @@
               track skill
             ) {
               <span
-                class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-mono dark:border-slate-700"
+                class="rounded-lg border border-slate-200 px-3 py-1.5 font-mono text-xs dark:border-slate-700"
               >
                 {{ skill }}
               </span>
@@ -732,10 +774,12 @@
         >
           <div class="mb-6 flex items-start justify-between">
             <div>
-              <span class="text-xs font-mono text-slate-400">
+              <span class="font-mono text-xs text-slate-400">
                 EVIDENCE D / 004
               </span>
-              <h3 class="mt-2 text-xl font-semibold">Engineering Practice</h3>
+              <h3 class="mt-2 font-sans text-xl font-bold">
+                Engineering Practice
+              </h3>
             </div>
             <span class="text-3xl text-slate-400/40">⚙</span>
           </div>
@@ -762,7 +806,7 @@
               track skill
             ) {
               <span
-                class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-mono dark:border-slate-700"
+                class="rounded-lg border border-slate-200 px-3 py-1.5 font-mono text-xs dark:border-slate-700"
               >
                 {{ skill }}
               </span>
@@ -779,11 +823,11 @@
       <div
         class="mt-5 flex flex-col justify-between gap-3 rounded-xl border border-dashed border-slate-300 p-4 dark:border-slate-700 sm:flex-row sm:items-center"
       >
-        <p class="text-xs font-mono text-slate-500 dark:text-slate-400">
+        <p class="font-mono text-xs text-slate-500 dark:text-slate-400">
           04 EVIDENCE FILES · MULTIPLE TECHNOLOGY STACKS · ONE ENGINEER
         </p>
 
-        <span class="text-xs font-mono text-slate-400">
+        <span class="font-mono text-xs text-slate-400">
           END OF TECHNICAL RECORD
         </span>
       </div>

@@ -1,4 +1,11 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  HostListener,
+  OnDestroy,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
 
@@ -19,19 +26,23 @@ export class LadybugComponent implements OnInit, OnDestroy {
   isVisible = signal(true);
   showReport = signal(false);
 
-  // 💥 Splat
+  // Dynamic forensic report state
+  bugsCaught = signal(0);
+  formattedCaseNumber = computed(() =>
+    String(Math.max(1, this.bugsCaught())).padStart(3, '0'),
+  );
+  currentCrime = signal('Crawling without authorization');
+
+  // Splat state
   showSplat = signal(false);
   splatX = signal(300);
   splatY = signal(300);
-  splatColor = signal<SplatColor>('purple');
+  splatColor = signal<SplatColor>('yellow');
 
   private animationFrame?: number;
   private directionTimer?: ReturnType<typeof setTimeout>;
-
-  // Separate timers so we can properly cancel everything
   private reportTimer?: ReturnType<typeof setTimeout>;
   private splatTimer?: ReturnType<typeof setTimeout>;
-
   private routerSubscription?: Subscription;
 
   private x = 300;
@@ -43,18 +54,43 @@ export class LadybugComponent implements OnInit, OnDestroy {
   private lastTime = 0;
 
   private readonly splatColors: SplatColor[] = [
-    'purple',
     'yellow',
+    'purple',
     'blue',
     'pink',
     'green',
     'orange',
   ];
 
+  private readonly devCrimes: string[] = [
+    'Unsubscribed RxJS observable',
+    'z-index: 999999 in production',
+    'Mutating signal state directly',
+    'Missing track expression in @for',
+    'Console.log left in prod build',
+    'Crawling without authorization',
+  ];
+
   constructor(private router: Router) {}
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.showReport()) {
+      this.closeReport();
+    }
+  }
 
   ngOnInit() {
     if (typeof window === 'undefined') return;
+
+    // Respect user reduced-motion accessibility preference
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    if (prefersReducedMotion) {
+      this.isVisible.set(false);
+      return;
+    }
 
     this.startBug();
 
@@ -67,43 +103,28 @@ export class LadybugComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.stopCrawling();
-
-    if (this.directionTimer) {
-      clearTimeout(this.directionTimer);
-    }
-
-    if (this.reportTimer) {
-      clearTimeout(this.reportTimer);
-    }
-
-    if (this.splatTimer) {
-      clearTimeout(this.splatTimer);
-    }
-
+    if (this.directionTimer) clearTimeout(this.directionTimer);
+    if (this.reportTimer) clearTimeout(this.reportTimer);
+    if (this.splatTimer) clearTimeout(this.splatTimer);
     this.routerSubscription?.unsubscribe();
   }
 
-  /**
-   * 🐞 User catches the ladybug
-   */
   catchBug() {
-    // Don't allow another click while the bug is already crushed
     if (!this.isVisible()) return;
 
-    // 💥 Remember exactly where the bug was crushed
+    this.bugsCaught.update((count) => count + 1);
     this.splatX.set(this.bugX());
     this.splatY.set(this.bugY());
 
-    // 🎨 Pick a random crime-scene color
     const randomColor =
       this.splatColors[Math.floor(Math.random() * this.splatColors.length)];
+    const randomCrime =
+      this.devCrimes[Math.floor(Math.random() * this.devCrimes.length)];
 
     this.splatColor.set(randomColor);
-
-    // 💥 Show the impact
+    this.currentCrime.set(randomCrime);
     this.showSplat.set(true);
 
-    // 🛑 Remove the bug
     this.isVisible.set(false);
     this.stopCrawling();
 
@@ -111,79 +132,48 @@ export class LadybugComponent implements OnInit, OnDestroy {
       clearTimeout(this.directionTimer);
     }
 
-    /*
-     * 🧪 Show the report fairly quickly.
-     *
-     * The user gets a moment to see:
-     *
-     * 🐞 → 💥
-     *
-     * before the modal appears.
-     */
     this.reportTimer = setTimeout(() => {
       this.showReport.set(true);
-    }, 700);
+    }, 650);
 
-    /*
-     * 💥 Keep the colorful splat around a little longer.
-     */
     this.splatTimer = setTimeout(() => {
       this.showSplat.set(false);
     }, 1500);
   }
 
-  /**
-   * Close the bug report.
-   */
   closeReport() {
     this.showReport.set(false);
   }
 
-  /**
-   * Bring everything back when the user changes page.
-   */
   private resetBug() {
     if (typeof window === 'undefined') return;
 
-    // Cancel any pending timers from the previous page
-    if (this.reportTimer) {
-      clearTimeout(this.reportTimer);
-    }
-
-    if (this.splatTimer) {
-      clearTimeout(this.splatTimer);
-    }
-
-    if (this.directionTimer) {
-      clearTimeout(this.directionTimer);
-    }
+    if (this.reportTimer) clearTimeout(this.reportTimer);
+    if (this.splatTimer) clearTimeout(this.splatTimer);
+    if (this.directionTimer) clearTimeout(this.directionTimer);
 
     this.showReport.set(false);
     this.showSplat.set(false);
     this.isVisible.set(true);
 
     this.x = window.innerWidth * (0.25 + Math.random() * 0.5);
-
     this.y = window.innerHeight * (0.25 + Math.random() * 0.5);
-
     this.angle = Math.random() * Math.PI * 2;
-
     this.targetAngle = this.angle;
-
     this.speed = 0.45;
     this.targetSpeed = 0.45;
 
     this.bugX.set(this.x);
     this.bugY.set(this.y);
-
     this.bugAngle.set((this.angle * 180) / Math.PI + 90);
 
+    this.chooseNewDirection();
     this.startCrawling();
   }
 
   private startBug() {
-    this.x = window.innerWidth * 0.6;
-    this.y = window.innerHeight * 0.5;
+    this.x = window.innerWidth * 0.72;
+    this.y = window.innerHeight * 0.55;
 
     this.bugX.set(this.x);
     this.bugY.set(this.y);
@@ -194,9 +184,7 @@ export class LadybugComponent implements OnInit, OnDestroy {
 
   private startCrawling() {
     this.stopCrawling();
-
     this.lastTime = performance.now();
-
     this.animationFrame = requestAnimationFrame((time) =>
       this.animateBug(time),
     );
@@ -215,24 +203,19 @@ export class LadybugComponent implements OnInit, OnDestroy {
     }
 
     const delta = Math.min((time - this.lastTime) / 16.67, 2);
-
     this.lastTime = time;
 
     this.updateDirection();
     this.updateSpeed();
 
     this.x += Math.cos(this.angle) * this.speed * delta;
-
     this.y += Math.sin(this.angle) * this.speed * delta;
 
     this.handleEdges();
 
     this.bugX.set(this.x);
     this.bugY.set(this.y);
-
-    const degrees = (this.angle * 180) / Math.PI + 90;
-
-    this.bugAngle.set(degrees);
+    this.bugAngle.set((this.angle * 180) / Math.PI + 90);
 
     this.animationFrame = requestAnimationFrame((nextTime) =>
       this.animateBug(nextTime),
@@ -241,13 +224,10 @@ export class LadybugComponent implements OnInit, OnDestroy {
 
   private chooseNewDirection() {
     const gentleTurn = (Math.random() - 0.5) * (Math.PI / 2);
-
     this.targetAngle = this.angle + gentleTurn;
-
     this.targetSpeed = 0.35 + Math.random() * 0.35;
 
     const delay = 1800 + Math.random() * 3000;
-
     this.directionTimer = setTimeout(() => {
       if (this.isVisible() && !this.showReport()) {
         this.chooseNewDirection();
@@ -257,21 +237,13 @@ export class LadybugComponent implements OnInit, OnDestroy {
 
   private updateDirection() {
     let difference = this.targetAngle - this.angle;
-
-    while (difference > Math.PI) {
-      difference -= Math.PI * 2;
-    }
-
-    while (difference < -Math.PI) {
-      difference += Math.PI * 2;
-    }
-
+    while (difference > Math.PI) difference -= Math.PI * 2;
+    while (difference < -Math.PI) difference += Math.PI * 2;
     this.angle += difference * 0.02;
   }
 
   private updateSpeed() {
     const difference = this.targetSpeed - this.speed;
-
     this.speed += difference * 0.015;
   }
 
@@ -280,24 +252,12 @@ export class LadybugComponent implements OnInit, OnDestroy {
     const width = window.innerWidth;
     const height = window.innerHeight;
 
-    if (this.x < margin) {
-      this.targetAngle = 0;
-    }
-
-    if (this.x > width - margin) {
-      this.targetAngle = Math.PI;
-    }
-
-    if (this.y < margin) {
-      this.targetAngle = Math.PI / 2;
-    }
-
-    if (this.y > height - margin) {
-      this.targetAngle = -Math.PI / 2;
-    }
+    if (this.x < margin) this.targetAngle = 0;
+    if (this.x > width - margin) this.targetAngle = Math.PI;
+    if (this.y < margin) this.targetAngle = Math.PI / 2;
+    if (this.y > height - margin) this.targetAngle = -Math.PI / 2;
 
     this.x = Math.max(margin, Math.min(width - margin, this.x));
-
     this.y = Math.max(margin, Math.min(height - margin, this.y));
   }
 }

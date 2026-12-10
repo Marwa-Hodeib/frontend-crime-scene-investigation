@@ -5,10 +5,51 @@
     [style.left.px]="bugX()"
     [style.top.px]="bugY()"
     [style.--bug-angle]="bugAngle() + 'deg'"
-    aria-label="Investigate ladybug"
+    aria-label="Catch frontend bug"
     (click)="catchBug()"
   >
-    🐞
+    <!-- Custom Crisp Vector Ladybug -->
+    <svg
+      viewBox="0 0 36 36"
+      class="h-7 w-7 drop-shadow-[0_4px_10px_rgba(0,0,0,0.65)] transition-transform duration-150 hover:scale-125"
+      aria-hidden="true"
+    >
+      <!-- Antennae -->
+      <path
+        d="M14 9 C12 5, 9 5, 8 6 M22 9 C24 5, 27 5, 28 6"
+        stroke="#94A3B8"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        fill="none"
+      />
+      <!-- Legs -->
+      <path
+        d="M9 15 L4 13 M8 20 L3 20 M9 25 L4 28 M27 15 L32 13 M28 20 L33 20 M27 25 L32 28"
+        stroke="#64748B"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      />
+      <!-- Head -->
+      <circle cx="18" cy="11" r="4.5" fill="#1E293B" />
+      <!-- Shell -->
+      <ellipse cx="18" cy="21" rx="9.5" ry="10.5" fill="#EF4444" />
+      <!-- Center wing seam -->
+      <line
+        x1="18"
+        y1="11"
+        x2="18"
+        y2="31.5"
+        stroke="#0B0D12"
+        stroke-width="1.6"
+      />
+      <!-- Spots -->
+      <circle cx="13.5" cy="17" r="1.8" fill="#0B0D12" />
+      <circle cx="22.5" cy="17" r="1.8" fill="#0B0D12" />
+      <circle cx="13" cy="23" r="2" fill="#0B0D12" />
+      <circle cx="23" cy="23" r="2" fill="#0B0D12" />
+      <circle cx="15" cy="27.5" r="1.3" fill="#0B0D12" />
+      <circle cx="21" cy="27.5" r="1.3" fill="#0B0D12" />
+    </svg>
   </button>
 }
 
@@ -47,31 +88,33 @@
         <span class="bug-icon">🧪</span>
 
         <div>
-          <p class="case-number">BUG REPORT #001</p>
+          <p class="case-number font-mono">
+            BUG REPORT #{{ formattedCaseNumber() }}
+          </p>
 
-          <h2 id="bug-report-title">You Found a bug!</h2>
+          <h2 id="bug-report-title" class="font-display">You Found a Bug!</h2>
         </div>
       </div>
 
       <div class="bug-report-body">
         <div class="evidence-row">
-          <span>Species</span>
-          <strong>Ladybug</strong>
+          <span class="font-mono">Species</span>
+          <strong>Coccinella septempunctata</strong>
         </div>
 
         <div class="evidence-row">
-          <span>Status</span>
-          <strong>Extremely guilty</strong>
+          <span class="font-mono">Status</span>
+          <strong class="text-yellow-400">Squashed in production</strong>
         </div>
 
         <div class="evidence-row">
-          <span>Crimes</span>
-          <strong>Being suspicious</strong>
+          <span class="font-mono">Crimes</span>
+          <strong>{{ currentCrime() }}</strong>
         </div>
       </div>
 
       <div class="bug-report-footer">
-        <p>Subject has been observed crawling without authorization.</p>
+        <p>Subject has been neutralized before reaching production.</p>
 
         <button type="button" class="close-report" (click)="closeReport()">
           Close investigation

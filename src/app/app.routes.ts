@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-
+import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
 import { AboutMeComponent } from './pages/about-me/about-me.component';
 import { UxCrimesComponent } from './pages/ux-crimes/ux-crimes.component';
@@ -18,6 +18,11 @@ export const routes: Routes = [
       { path: 'angular-crimes', component: AngularCrimesComponent },
       { path: 'javascript-crimes', component: JavascriptCrimesComponent },
       { path: 'css-crimes', component: CssCrimesComponent },
+      {
+        path: '**',
+        component: NotFoundComponent,
+        title: '404 — Crime Scene Wiped | Frontend Crimes',
+      },
     ],
   },
 ];

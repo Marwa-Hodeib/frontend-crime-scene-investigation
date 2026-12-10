@@ -414,3 +414,17 @@
     transform: translateY(0) scale(1);
   }
 }
+
+.ladybug svg path:nth-of-type(2) {
+  transform-origin: center;
+  animation: scuttle 0.28s ease-in-out infinite alternate;
+}
+
+@keyframes scuttle {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
